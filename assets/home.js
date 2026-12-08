@@ -19,7 +19,7 @@
     var face = typeof FACE[r.k] === 'string' ? L.find(FACE[r.k]) : FACE[r.k];
     h += '<div class="rung' + (r.w ? ' w' : '') + '" style="--rw:' + RULE[r.k] + 'px;--wh:' + WELL[r.k] + 'px">' +
       '<h2 class="rung-h"><button class="rung-b" type="button" aria-expanded="false" aria-controls="pn-' + r.k + '" data-rung="' + r.k + '" aria-label="' + r.name + ': ' + r.line + ', from ' + fmt(r.list[0].price) + '">' +
-      '<span class="rung-ph">' + L.pic(face, 480, { alt: '', eager: i < 2, cover: true }) + '</span>' +
+      '<span class="rung-ph">' + L.pic(face, 480, { alt: '', eager: i < 4, cover: true }) + '</span>' +
       '<span class="rung-tx"><span class="rung-n">' + r.mark + r.name + '</span><span class="rung-l">' + r.line + '</span><span class="rung-p">From ' + fmt(r.list[0].price) + '</span></span>' +
       '<span class="rung-go">' + L.icon('chev') + '</span></button></h2>' +
       '<div class="rung-pn" id="pn-' + r.k + '" role="region" aria-label="' + r.name + ' PCs" hidden></div></div>';

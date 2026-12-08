@@ -8,7 +8,7 @@
   var CFG = {
     gaming: {
       items: L.gaming, noun: ['PC', 'PCs'], home: 'gaming-pcs.html',
-      seg: { k: 'tier', label: 'Screen', opts: [{ v: '', s1: 'All', s2: L.gaming.length + ' PCs' }].concat(L.TIERS.map(function (t) { return { v: t.k, s1: t.res, s2: t.name, mark: L.glyph(t.lv) }; })) },
+      seg: { k: 'tier', label: 'Screen', opts: [{ v: '', s1: 'All' }].concat(L.TIERS.map(function (t) { return { v: t.k, s1: t.res, mark: L.glyph(t.lv) }; })) },
       chips: [{ k: 'budget', label: 'Budget', opts: [['lo', 'Under $1,500'], ['mid', '$1,500 to $2,500'], ['hi', '$2,500 and up']] }, { k: 'ship', label: 'Delivery', opts: [['rts', 'Ready to ship']] }],
       budget: [1500, 2500],
       groups: L.TIERS.map(function (t) { return { v: t.k, h: t.name, mark: L.glyph(t.lv), rw: RW[t.lv - 1] }; }),

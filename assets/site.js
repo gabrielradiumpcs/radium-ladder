@@ -124,7 +124,7 @@
     var pc = L.isPC(p), sh = L.ship(p);
     var body = '<span class="card-ph">' + L.pic(p, 400, { alt: '' }) + '</span><span class="card-tx">' +
       '<span class="card-n">' + esc(p.short || p.name) + '</span>' +
-      (pc ? '<span class="card-l">' + L.mark(p) + esc(p.label) + '</span><span class="card-g">' + esc(L.gpu(p)) + '</span>' : '<span class="card-g">' + esc(p.spec) + '</span>') +
+      (pc ? '<span class="card-l">' + esc(p.label) + '</span><span class="card-g">' + esc(L.gpu(p)) + '</span>' : '<span class="card-g">' + esc(p.spec) + '</span>') +
       '<span class="card-p">' + fmt(p.price) + '</span><span class="card-s' + (sh.rts ? ' rts' : '') + '">' + sh.text + '</span></span>';
     if (pc) return '<a class="card" href="' + L.url(p) + '">' + body + '</a>';
     return '<div class="card gear"><a class="card-a" href="' + L.url(p) + '">' + body + '</a><button class="btn ln sm" type="button" data-quick="' + p.id + '" aria-label="Add ' + esc(p.short) + ' to cart">' + icon('plus') + 'Add</button></div>';
@@ -137,20 +137,20 @@
   };
 
   /* ---------- cart and saved (this browser only) ---------- */
-  var cart = L.store.get('rd-cart', []);
+  var cart = L.store.get('rd-cart-ladder', []);
   cart = (Array.isArray(cart) ? cart : []).filter(function (l) { return l && L.find(l.pid); });
-  function saveCart() { L.store.set('rd-cart', cart); renderCart(); }
+  function saveCart() { L.store.set('rd-cart-ladder', cart); renderCart(); }
   L.cart = {
     lines: function () { return cart; },
     add: function (pid, sel) { cart.push({ id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), pid: pid, sel: sel || {} }); saveCart(); },
     remove: function (id) { cart = cart.filter(function (l) { return l.id !== id; }); saveCart(); },
     total: function () { return cart.reduce(function (s, l) { return s + L.price(L.find(l.pid), l.sel); }, 0); }
   };
-  var saved = L.store.get('rd-saved', []);
+  var saved = L.store.get('rd-saved-ladder', []);
   saved = (Array.isArray(saved) ? saved : []).filter(function (id) { return L.find(id); });
   L.saved = {
     has: function (id) { return saved.indexOf(id) > -1; },
-    toggle: function (id) { if (L.saved.has(id)) saved = saved.filter(function (x) { return x !== id; }); else saved.unshift(id); L.store.set('rd-saved', saved); renderSaved(); return L.saved.has(id); },
+    toggle: function (id) { if (L.saved.has(id)) saved = saved.filter(function (x) { return x !== id; }); else saved.unshift(id); L.store.set('rd-saved-ladder', saved); renderSaved(); return L.saved.has(id); },
     list: function () { return saved; }
   };
 
